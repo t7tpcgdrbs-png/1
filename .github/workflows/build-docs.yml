@@ -20,17 +20,19 @@ jobs:
       - name: Install dependencies
         run: pip install python-docx
       - name: Build documents
-        run: python build_docs.py
+        run: |
+          python build_docs.py
+          python build_clean_v2.py
       - name: Commit generated documents
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add output/*.docx
-          git commit -m "Generate three DOCX deliverables [skip ci]" || exit 0
+          git commit -m "Generate revised DOCX deliverables [skip ci]" || exit 0
           git push
       - name: Upload documents
         uses: actions/upload-artifact@v4
         with:
-          name: data-ip-guideline-docx
+          name: data-ip-guideline-docx-revised
           path: output/*.docx
           if-no-files-found: error
