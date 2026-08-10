@@ -23,6 +23,7 @@ jobs:
         run: |
           python build_docs.py
           python build_clean_v2.py
+          python build_clean_v3.py
       - name: Commit generated documents
         run: |
           git config user.name "github-actions[bot]"
@@ -33,6 +34,6 @@ jobs:
       - name: Upload documents
         uses: actions/upload-artifact@v4
         with:
-          name: data-ip-guideline-docx-revised
+          name: data-ip-guideline-docx-policy-language
           path: output/*.docx
           if-no-files-found: error
